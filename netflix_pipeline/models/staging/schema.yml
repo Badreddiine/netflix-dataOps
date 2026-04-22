@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_user_events
+    description: >
+      Événements de visionnage utilisateurs nettoyés.
+      Source : raw_user_events (CSV ingéré via dbt seed).
+    columns:
+      - name: user_id
+        description: Identifiant unique de l'utilisateur
+        tests:
+          - not_null
+      - name: content_id
+        description: Identifiant du contenu visionné
+        tests:
+          - not_null
+      - name: watch_time
+        description: Durée de visionnage en minutes
+        tests:
+          - not_null
+      - name: event_date
+        description: Date de l'événement
+        tests:
+          - not_null
+
+  - name: recommendations
+    description: >
+      Table agrégée de recommandations par utilisateur et contenu.
+      Alimentée par stg_user_events.
+    columns:
+      - name: user_id
+        description: Identifiant de l'utilisateur
+        tests:
+          - not_null
+      - name: content_id
+        description: Identifiant du contenu
+        tests:
+          - not_null
+      - name: total_watch_time
+        description: Temps de visionnage total en minutes
+        tests:
+          - not_null

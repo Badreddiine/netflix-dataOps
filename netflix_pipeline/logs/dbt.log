@@ -1,0 +1,410 @@
+[0m16:08:29.753665 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C3A807650>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C3A8075D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C3A88F790>]}
+
+
+============================== 16:08:29.757228 | ac2c08ea-2020-4034-84eb-49688525d7ed ==============================
+[0m16:08:29.757228 [info ] [MainThread]: Running with dbt=1.11.8
+[0m16:08:29.757228 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\badr2002\\Desktop\\netflix-dataops-lab\\netflix_pipeline', 'invocation_command': 'dbt seed', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\badr2002\\Desktop\\netflix-dataops-lab\\netflix_pipeline\\logs'}
+[0m16:08:30.519741 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'ac2c08ea-2020-4034-84eb-49688525d7ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C3AA683D0>]}
+[0m16:08:30.571341 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'ac2c08ea-2020-4034-84eb-49688525d7ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C35F5DE90>]}
+[0m16:08:30.571341 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m16:08:30.838597 [debug] [MainThread]: checksum: 7d524ac048c2100769df89d592e662e060a73ca564e31bd9c2a37efdfe8d8ab6, vars: {}, profile: , target: , version: 1.11.8
+[0m16:08:30.838597 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m16:08:30.838597 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'ac2c08ea-2020-4034-84eb-49688525d7ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C3A933A50>]}
+[0m16:08:32.311665 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'ac2c08ea-2020-4034-84eb-49688525d7ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C3B1DA310>]}
+[0m16:08:32.483710 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\badr2002\Desktop\netflix-dataops-lab\netflix_pipeline\target\manifest.json
+[0m16:08:32.487840 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\badr2002\Desktop\netflix-dataops-lab\netflix_pipeline\target\semantic_manifest.json
+[0m16:08:32.512063 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'ac2c08ea-2020-4034-84eb-49688525d7ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C3B203D90>]}
+[0m16:08:32.512063 [info ] [MainThread]: Found 2 models, 8 data tests, 1 seed, 475 macros
+[0m16:08:32.513375 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'ac2c08ea-2020-4034-84eb-49688525d7ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C3B287E90>]}
+[0m16:08:32.515453 [info ] [MainThread]: 
+[0m16:08:32.515453 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m16:08:32.516486 [info ] [MainThread]: 
+[0m16:08:32.517523 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m16:08:32.518575 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_netflix'
+[0m16:08:32.592642 [debug] [ThreadPool]: Using duckdb connection "list_netflix"
+[0m16:08:32.592642 [debug] [ThreadPool]: On list_netflix: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "connection_name": "list_netflix"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"netflix"'
+    
+  
+  
+[0m16:08:32.592642 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:08:32.613103 [debug] [ThreadPool]: SQL status: OK in 0.018 seconds
+[0m16:08:32.614106 [debug] [ThreadPool]: On list_netflix: Close
+[0m16:08:32.615469 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_netflix, now create_netflix_main)
+[0m16:08:32.616497 [debug] [ThreadPool]: Creating schema "database: "netflix"
+schema: "main"
+"
+[0m16:08:32.621662 [debug] [ThreadPool]: Using duckdb connection "create_netflix_main"
+[0m16:08:32.622691 [debug] [ThreadPool]: On create_netflix_main: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "connection_name": "create_netflix_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='netflix'
+        and type='sqlite'
+    
+  
+[0m16:08:32.622691 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m16:08:32.624741 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m16:08:32.625825 [debug] [ThreadPool]: Using duckdb connection "create_netflix_main"
+[0m16:08:32.626851 [debug] [ThreadPool]: On create_netflix_main: BEGIN
+[0m16:08:32.626851 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m16:08:32.627892 [debug] [ThreadPool]: Using duckdb connection "create_netflix_main"
+[0m16:08:32.627892 [debug] [ThreadPool]: On create_netflix_main: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "connection_name": "create_netflix_main"} */
+
+    
+    
+        create schema if not exists "netflix"."main"
+    
+[0m16:08:32.630157 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m16:08:32.632599 [debug] [ThreadPool]: On create_netflix_main: COMMIT
+[0m16:08:32.632599 [debug] [ThreadPool]: Using duckdb connection "create_netflix_main"
+[0m16:08:32.633633 [debug] [ThreadPool]: On create_netflix_main: COMMIT
+[0m16:08:32.633633 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m16:08:32.634735 [debug] [ThreadPool]: On create_netflix_main: Close
+[0m16:08:32.640332 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_netflix_main'
+[0m16:08:32.641197 [debug] [ThreadPool]: Using duckdb connection "list_netflix_main"
+[0m16:08:32.641197 [debug] [ThreadPool]: On list_netflix_main: BEGIN
+[0m16:08:32.641197 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:08:32.641197 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m16:08:32.641197 [debug] [ThreadPool]: Using duckdb connection "list_netflix_main"
+[0m16:08:32.641197 [debug] [ThreadPool]: On list_netflix_main: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "connection_name": "list_netflix_main"} */
+select
+      'netflix' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'netflix'
+  
+[0m16:08:32.641197 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m16:08:32.641197 [debug] [ThreadPool]: On list_netflix_main: ROLLBACK
+[0m16:08:32.641197 [debug] [ThreadPool]: Failed to rollback 'list_netflix_main'
+[0m16:08:32.641197 [debug] [ThreadPool]: On list_netflix_main: Close
+[0m16:08:32.641197 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'ac2c08ea-2020-4034-84eb-49688525d7ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C3B40B310>]}
+[0m16:08:32.655395 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:08:32.655395 [debug] [MainThread]: On master: BEGIN
+[0m16:08:32.656212 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:08:32.657235 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m16:08:32.658238 [debug] [MainThread]: On master: COMMIT
+[0m16:08:32.658799 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:08:32.658799 [debug] [MainThread]: On master: COMMIT
+[0m16:08:32.658799 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m16:08:32.658799 [debug] [MainThread]: On master: Close
+[0m16:08:32.658799 [debug] [Thread-1 (]: Began running node seed.netflix_pipeline.raw_user_events
+[0m16:08:32.658799 [info ] [Thread-1 (]: 1 of 1 START seed file main.raw_user_events .................................... [RUN]
+[0m16:08:32.658799 [debug] [Thread-1 (]: Acquiring new duckdb connection 'seed.netflix_pipeline.raw_user_events'
+[0m16:08:32.658799 [debug] [Thread-1 (]: Began compiling node seed.netflix_pipeline.raw_user_events
+[0m16:08:32.658799 [debug] [Thread-1 (]: Began executing node seed.netflix_pipeline.raw_user_events
+[0m16:08:32.693355 [debug] [Thread-1 (]: Using duckdb connection "seed.netflix_pipeline.raw_user_events"
+[0m16:08:32.693355 [debug] [Thread-1 (]: On seed.netflix_pipeline.raw_user_events: BEGIN
+[0m16:08:32.693355 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m16:08:32.694778 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m16:08:32.695814 [debug] [Thread-1 (]: Using duckdb connection "seed.netflix_pipeline.raw_user_events"
+[0m16:08:32.695814 [debug] [Thread-1 (]: On seed.netflix_pipeline.raw_user_events: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "node_id": "seed.netflix_pipeline.raw_user_events"} */
+
+    create table "netflix"."main"."raw_user_events" ("user_id" text,"content_id" text,"watch_time" integer,"event_date" date)
+  
+[0m16:08:32.697083 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m16:08:32.707282 [debug] [Thread-1 (]: Using duckdb connection "seed.netflix_pipeline.raw_user_events"
+[0m16:08:32.708205 [debug] [Thread-1 (]: On seed.netflix_pipeline.raw_user_events: 
+          COPY "netflix"."main"."raw_user_events" FROM 'C:\Users\badr2002\Desktop\netflix-dataops-lab\netflix_pipeline\seeds\raw_user_events.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        ...
+[0m16:08:32.713381 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m16:08:32.718541 [debug] [Thread-1 (]: Writing runtime SQL for node "seed.netflix_pipeline.raw_user_events"
+[0m16:08:32.734161 [debug] [Thread-1 (]: On seed.netflix_pipeline.raw_user_events: COMMIT
+[0m16:08:32.735194 [debug] [Thread-1 (]: Using duckdb connection "seed.netflix_pipeline.raw_user_events"
+[0m16:08:32.735194 [debug] [Thread-1 (]: On seed.netflix_pipeline.raw_user_events: COMMIT
+[0m16:08:32.740572 [debug] [Thread-1 (]: SQL status: OK in 0.005 seconds
+[0m16:08:32.742584 [debug] [Thread-1 (]: On seed.netflix_pipeline.raw_user_events: Close
+[0m16:08:32.744803 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'ac2c08ea-2020-4034-84eb-49688525d7ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C3B237650>]}
+[0m16:08:32.744803 [info ] [Thread-1 (]: 1 of 1 OK loaded seed file main.raw_user_events ................................ [[32mINSERT 8[0m in 0.08s]
+[0m16:08:32.745800 [debug] [Thread-1 (]: Finished running node seed.netflix_pipeline.raw_user_events
+[0m16:08:32.747002 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:08:32.747002 [debug] [MainThread]: On master: BEGIN
+[0m16:08:32.748509 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:08:32.748509 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m16:08:32.748509 [debug] [MainThread]: On master: COMMIT
+[0m16:08:32.749743 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:08:32.749743 [debug] [MainThread]: On master: COMMIT
+[0m16:08:32.750778 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m16:08:32.750778 [debug] [MainThread]: On master: Close
+[0m16:08:32.752044 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:08:32.752044 [debug] [MainThread]: Connection 'create_netflix_main' was properly closed.
+[0m16:08:32.752631 [debug] [MainThread]: Connection 'list_netflix_main' was properly closed.
+[0m16:08:32.752631 [debug] [MainThread]: Connection 'seed.netflix_pipeline.raw_user_events' was properly closed.
+[0m16:08:32.753712 [info ] [MainThread]: 
+[0m16:08:32.753712 [info ] [MainThread]: Finished running 1 seed in 0 hours 0 minutes and 0.24 seconds (0.24s).
+[0m16:08:32.755474 [debug] [MainThread]: Command end result
+[0m16:08:32.788860 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\badr2002\Desktop\netflix-dataops-lab\netflix_pipeline\target\manifest.json
+[0m16:08:32.791073 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\badr2002\Desktop\netflix-dataops-lab\netflix_pipeline\target\semantic_manifest.json
+[0m16:08:32.791073 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\badr2002\Desktop\netflix-dataops-lab\netflix_pipeline\target\run_results.json
+[0m16:08:32.791073 [info ] [MainThread]: 
+[0m16:08:32.791073 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m16:08:32.791073 [info ] [MainThread]: 
+[0m16:08:32.791073 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+[0m16:08:32.791073 [debug] [MainThread]: Command `dbt seed` succeeded at 16:08:32.791073 after 3.12 seconds
+[0m16:08:32.791073 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C329C9C90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C3A8C2B50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000024C3A8C2150>]}
+[0m16:08:32.791073 [debug] [MainThread]: Flushing usage events
+[0m16:08:33.573856 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:08:39.566162 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015235916A10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015235915150>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015235914610>]}
+
+
+============================== 16:08:39.569156 | d6b88f29-d8d9-414b-9f50-ac616553d8e4 ==============================
+[0m16:08:39.569156 [info ] [MainThread]: Running with dbt=1.11.8
+[0m16:08:39.569969 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\badr2002\\Desktop\\netflix-dataops-lab\\netflix_pipeline', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'invocation_command': 'dbt run', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\badr2002\\Desktop\\netflix-dataops-lab\\netflix_pipeline\\logs'}
+[0m16:08:39.780735 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'd6b88f29-d8d9-414b-9f50-ac616553d8e4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015235AE83D0>]}
+[0m16:08:39.831119 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'd6b88f29-d8d9-414b-9f50-ac616553d8e4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015231011C90>]}
+[0m16:08:39.831119 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m16:08:40.081734 [debug] [MainThread]: checksum: 7d524ac048c2100769df89d592e662e060a73ca564e31bd9c2a37efdfe8d8ab6, vars: {}, profile: , target: , version: 1.11.8
+[0m16:08:40.215368 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m16:08:40.215368 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m16:08:40.230441 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m16:08:40.280609 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'd6b88f29-d8d9-414b-9f50-ac616553d8e4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015235F16F50>]}
+[0m16:08:40.414771 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\badr2002\Desktop\netflix-dataops-lab\netflix_pipeline\target\manifest.json
+[0m16:08:40.414771 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\badr2002\Desktop\netflix-dataops-lab\netflix_pipeline\target\semantic_manifest.json
+[0m16:08:40.430733 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'd6b88f29-d8d9-414b-9f50-ac616553d8e4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015235E21610>]}
+[0m16:08:40.431561 [info ] [MainThread]: Found 2 models, 8 data tests, 1 seed, 475 macros
+[0m16:08:40.431955 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'd6b88f29-d8d9-414b-9f50-ac616553d8e4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015235DEC1D0>]}
+[0m16:08:40.431955 [info ] [MainThread]: 
+[0m16:08:40.434405 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m16:08:40.434405 [info ] [MainThread]: 
+[0m16:08:40.434405 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m16:08:40.434405 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_netflix'
+[0m16:08:40.508968 [debug] [ThreadPool]: Using duckdb connection "list_netflix"
+[0m16:08:40.508968 [debug] [ThreadPool]: On list_netflix: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "connection_name": "list_netflix"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"netflix"'
+    
+  
+  
+[0m16:08:40.508968 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:08:40.515362 [debug] [ThreadPool]: SQL status: OK in 0.015 seconds
+[0m16:08:40.515362 [debug] [ThreadPool]: On list_netflix: Close
+[0m16:08:40.515362 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_netflix, now create_netflix_main)
+[0m16:08:40.515362 [debug] [ThreadPool]: Creating schema "database: "netflix"
+schema: "main"
+"
+[0m16:08:40.532071 [debug] [ThreadPool]: Using duckdb connection "create_netflix_main"
+[0m16:08:40.532071 [debug] [ThreadPool]: On create_netflix_main: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "connection_name": "create_netflix_main"} */
+
+    
+        select type from duckdb_databases()
+        where lower(database_name)='netflix'
+        and type='sqlite'
+    
+  
+[0m16:08:40.532071 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m16:08:40.532071 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m16:08:40.532071 [debug] [ThreadPool]: Using duckdb connection "create_netflix_main"
+[0m16:08:40.532071 [debug] [ThreadPool]: On create_netflix_main: BEGIN
+[0m16:08:40.532071 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m16:08:40.532071 [debug] [ThreadPool]: Using duckdb connection "create_netflix_main"
+[0m16:08:40.532071 [debug] [ThreadPool]: On create_netflix_main: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "connection_name": "create_netflix_main"} */
+
+    
+    
+        create schema if not exists "netflix"."main"
+    
+[0m16:08:40.532071 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m16:08:40.532071 [debug] [ThreadPool]: On create_netflix_main: COMMIT
+[0m16:08:40.532071 [debug] [ThreadPool]: Using duckdb connection "create_netflix_main"
+[0m16:08:40.532071 [debug] [ThreadPool]: On create_netflix_main: COMMIT
+[0m16:08:40.532071 [debug] [ThreadPool]: SQL status: OK in 0.000 seconds
+[0m16:08:40.532071 [debug] [ThreadPool]: On create_netflix_main: Close
+[0m16:08:40.532071 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_netflix_main'
+[0m16:08:40.532071 [debug] [ThreadPool]: Using duckdb connection "list_netflix_main"
+[0m16:08:40.548085 [debug] [ThreadPool]: On list_netflix_main: BEGIN
+[0m16:08:40.548550 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:08:40.548550 [debug] [ThreadPool]: SQL status: OK in 0.001 seconds
+[0m16:08:40.548550 [debug] [ThreadPool]: Using duckdb connection "list_netflix_main"
+[0m16:08:40.548550 [debug] [ThreadPool]: On list_netflix_main: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "connection_name": "list_netflix_main"} */
+select
+      'netflix' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where lower(table_schema) = 'main'
+    and lower(table_catalog) = 'netflix'
+  
+[0m16:08:40.548550 [debug] [ThreadPool]: SQL status: OK in 0.003 seconds
+[0m16:08:40.548550 [debug] [ThreadPool]: On list_netflix_main: ROLLBACK
+[0m16:08:40.548550 [debug] [ThreadPool]: Failed to rollback 'list_netflix_main'
+[0m16:08:40.548550 [debug] [ThreadPool]: On list_netflix_main: Close
+[0m16:08:40.548550 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'd6b88f29-d8d9-414b-9f50-ac616553d8e4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001523625B110>]}
+[0m16:08:40.548550 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:08:40.548550 [debug] [MainThread]: On master: BEGIN
+[0m16:08:40.548550 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:08:40.548550 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m16:08:40.548550 [debug] [MainThread]: On master: COMMIT
+[0m16:08:40.548550 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:08:40.548550 [debug] [MainThread]: On master: COMMIT
+[0m16:08:40.548550 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m16:08:40.548550 [debug] [MainThread]: On master: Close
+[0m16:08:40.548550 [debug] [Thread-1 (]: Began running node model.netflix_pipeline.stg_user_events
+[0m16:08:40.548550 [info ] [Thread-1 (]: 1 of 2 START sql view model main.stg_user_events ............................... [RUN]
+[0m16:08:40.564357 [debug] [Thread-1 (]: Acquiring new duckdb connection 'model.netflix_pipeline.stg_user_events'
+[0m16:08:40.564860 [debug] [Thread-1 (]: Began compiling node model.netflix_pipeline.stg_user_events
+[0m16:08:40.565320 [debug] [Thread-1 (]: Writing injected SQL for node "model.netflix_pipeline.stg_user_events"
+[0m16:08:40.565320 [debug] [Thread-1 (]: Began executing node model.netflix_pipeline.stg_user_events
+[0m16:08:40.599851 [debug] [Thread-1 (]: Writing runtime sql for node "model.netflix_pipeline.stg_user_events"
+[0m16:08:40.599851 [debug] [Thread-1 (]: Using duckdb connection "model.netflix_pipeline.stg_user_events"
+[0m16:08:40.599851 [debug] [Thread-1 (]: On model.netflix_pipeline.stg_user_events: BEGIN
+[0m16:08:40.599851 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m16:08:40.599851 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m16:08:40.599851 [debug] [Thread-1 (]: Using duckdb connection "model.netflix_pipeline.stg_user_events"
+[0m16:08:40.599851 [debug] [Thread-1 (]: On model.netflix_pipeline.stg_user_events: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "node_id": "model.netflix_pipeline.stg_user_events"} */
+
+  
+  create view "netflix"."main"."stg_user_events__dbt_tmp" as (
+    -- =============================================================
+-- MODÈLE : stg_user_events.sql
+-- Rôle   : Nettoie et standardise les événements utilisateurs bruts
+-- Bug    : Aucun filtre sur user_id → les nulls passent en production
+-- =============================================================
+
+SELECT
+    user_id,
+    content_id,
+    CAST(watch_time AS INTEGER)  AS watch_time,
+    CAST(event_date AS DATE)     AS event_date
+
+FROM "netflix"."main"."raw_user_events"
+
+-- ============================================================
+-- ÉTAPE 3 — CORRECTION : décommenter la ligne ci-dessous
+-- pour filtrer les enregistrements sans user_id identifié.
+-- ============================================================
+-- WHERE user_id IS NOT NULL
+  );
+
+[0m16:08:40.599851 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m16:08:40.599851 [debug] [Thread-1 (]: Using duckdb connection "model.netflix_pipeline.stg_user_events"
+[0m16:08:40.599851 [debug] [Thread-1 (]: On model.netflix_pipeline.stg_user_events: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "node_id": "model.netflix_pipeline.stg_user_events"} */
+alter view "netflix"."main"."stg_user_events__dbt_tmp" rename to "stg_user_events"
+[0m16:08:40.599851 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m16:08:40.615812 [debug] [Thread-1 (]: On model.netflix_pipeline.stg_user_events: COMMIT
+[0m16:08:40.615812 [debug] [Thread-1 (]: Using duckdb connection "model.netflix_pipeline.stg_user_events"
+[0m16:08:40.615812 [debug] [Thread-1 (]: On model.netflix_pipeline.stg_user_events: COMMIT
+[0m16:08:40.615812 [debug] [Thread-1 (]: SQL status: OK in 0.002 seconds
+[0m16:08:40.635775 [debug] [Thread-1 (]: Using duckdb connection "model.netflix_pipeline.stg_user_events"
+[0m16:08:40.635775 [debug] [Thread-1 (]: On model.netflix_pipeline.stg_user_events: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "node_id": "model.netflix_pipeline.stg_user_events"} */
+
+      drop view if exists "netflix"."main"."stg_user_events__dbt_backup" cascade
+    
+[0m16:08:40.636810 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m16:08:40.639927 [debug] [Thread-1 (]: On model.netflix_pipeline.stg_user_events: Close
+[0m16:08:40.641339 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd6b88f29-d8d9-414b-9f50-ac616553d8e4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001523638EA10>]}
+[0m16:08:40.642377 [info ] [Thread-1 (]: 1 of 2 OK created sql view model main.stg_user_events .......................... [[32mOK[0m in 0.08s]
+[0m16:08:40.643562 [debug] [Thread-1 (]: Finished running node model.netflix_pipeline.stg_user_events
+[0m16:08:40.644349 [debug] [Thread-1 (]: Began running node model.netflix_pipeline.recommendations
+[0m16:08:40.644349 [info ] [Thread-1 (]: 2 of 2 START sql table model main.recommendations .............................. [RUN]
+[0m16:08:40.645348 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.netflix_pipeline.stg_user_events, now model.netflix_pipeline.recommendations)
+[0m16:08:40.645348 [debug] [Thread-1 (]: Began compiling node model.netflix_pipeline.recommendations
+[0m16:08:40.648365 [debug] [Thread-1 (]: Writing injected SQL for node "model.netflix_pipeline.recommendations"
+[0m16:08:40.649362 [debug] [Thread-1 (]: Began executing node model.netflix_pipeline.recommendations
+[0m16:08:40.666063 [debug] [Thread-1 (]: Writing runtime sql for node "model.netflix_pipeline.recommendations"
+[0m16:08:40.666063 [debug] [Thread-1 (]: Using duckdb connection "model.netflix_pipeline.recommendations"
+[0m16:08:40.666063 [debug] [Thread-1 (]: On model.netflix_pipeline.recommendations: BEGIN
+[0m16:08:40.666063 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m16:08:40.666063 [debug] [Thread-1 (]: SQL status: OK in 0.001 seconds
+[0m16:08:40.666063 [debug] [Thread-1 (]: Using duckdb connection "model.netflix_pipeline.recommendations"
+[0m16:08:40.666063 [debug] [Thread-1 (]: On model.netflix_pipeline.recommendations: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "node_id": "model.netflix_pipeline.recommendations"} */
+
+  
+    
+    
+
+    create  table
+      "netflix"."main"."recommendations__dbt_tmp"
+  
+    as (
+      -- =============================================================
+-- MODÈLE : recommendations.sql
+-- Rôle   : Agrège le temps de visionnage par utilisateur/contenu
+--           pour alimenter le moteur de recommandations Netflix
+-- =============================================================
+
+SELECT
+    user_id,
+    content_id,
+    SUM(watch_time)                          AS total_watch_time,
+    COUNT(*)                                 AS nb_sessions,
+    MIN(event_date)                          AS first_watch,
+    MAX(event_date)                          AS last_watch
+
+FROM "netflix"."main"."stg_user_events"
+
+GROUP BY
+    user_id,
+    content_id
+
+ORDER BY
+    total_watch_time DESC
+    );
+  
+  
+[0m16:08:40.666063 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m16:08:40.680477 [debug] [Thread-1 (]: Using duckdb connection "model.netflix_pipeline.recommendations"
+[0m16:08:40.681769 [debug] [Thread-1 (]: On model.netflix_pipeline.recommendations: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "node_id": "model.netflix_pipeline.recommendations"} */
+alter table "netflix"."main"."recommendations__dbt_tmp" rename to "recommendations"
+[0m16:08:40.682584 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m16:08:40.682584 [debug] [Thread-1 (]: On model.netflix_pipeline.recommendations: COMMIT
+[0m16:08:40.682584 [debug] [Thread-1 (]: Using duckdb connection "model.netflix_pipeline.recommendations"
+[0m16:08:40.682584 [debug] [Thread-1 (]: On model.netflix_pipeline.recommendations: COMMIT
+[0m16:08:40.682584 [debug] [Thread-1 (]: SQL status: OK in 0.003 seconds
+[0m16:08:40.682584 [debug] [Thread-1 (]: Using duckdb connection "model.netflix_pipeline.recommendations"
+[0m16:08:40.682584 [debug] [Thread-1 (]: On model.netflix_pipeline.recommendations: /* {"app": "dbt", "dbt_version": "1.11.8", "profile_name": "netflix_pipeline", "target_name": "dev", "node_id": "model.netflix_pipeline.recommendations"} */
+
+      drop table if exists "netflix"."main"."recommendations__dbt_backup" cascade
+    
+[0m16:08:40.682584 [debug] [Thread-1 (]: SQL status: OK in 0.000 seconds
+[0m16:08:40.682584 [debug] [Thread-1 (]: On model.netflix_pipeline.recommendations: Close
+[0m16:08:40.697530 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'd6b88f29-d8d9-414b-9f50-ac616553d8e4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001523646AB10>]}
+[0m16:08:40.698454 [info ] [Thread-1 (]: 2 of 2 OK created sql table model main.recommendations ......................... [[32mOK[0m in 0.05s]
+[0m16:08:40.699462 [debug] [Thread-1 (]: Finished running node model.netflix_pipeline.recommendations
+[0m16:08:40.700354 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:08:40.700354 [debug] [MainThread]: On master: BEGIN
+[0m16:08:40.701354 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m16:08:40.701354 [debug] [MainThread]: SQL status: OK in 0.001 seconds
+[0m16:08:40.702351 [debug] [MainThread]: On master: COMMIT
+[0m16:08:40.702351 [debug] [MainThread]: Using duckdb connection "master"
+[0m16:08:40.702351 [debug] [MainThread]: On master: COMMIT
+[0m16:08:40.703349 [debug] [MainThread]: SQL status: OK in 0.000 seconds
+[0m16:08:40.703349 [debug] [MainThread]: On master: Close
+[0m16:08:40.704346 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:08:40.704346 [debug] [MainThread]: Connection 'create_netflix_main' was properly closed.
+[0m16:08:40.705343 [debug] [MainThread]: Connection 'list_netflix_main' was properly closed.
+[0m16:08:40.705343 [debug] [MainThread]: Connection 'model.netflix_pipeline.recommendations' was properly closed.
+[0m16:08:40.705343 [info ] [MainThread]: 
+[0m16:08:40.706340 [info ] [MainThread]: Finished running 1 table model, 1 view model in 0 hours 0 minutes and 0.27 seconds (0.27s).
+[0m16:08:40.707400 [debug] [MainThread]: Command end result
+[0m16:08:40.732875 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\badr2002\Desktop\netflix-dataops-lab\netflix_pipeline\target\manifest.json
+[0m16:08:40.732875 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\badr2002\Desktop\netflix-dataops-lab\netflix_pipeline\target\semantic_manifest.json
+[0m16:08:40.748486 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\badr2002\Desktop\netflix-dataops-lab\netflix_pipeline\target\run_results.json
+[0m16:08:40.748486 [info ] [MainThread]: 
+[0m16:08:40.749484 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m16:08:40.749484 [info ] [MainThread]: 
+[0m16:08:40.749484 [info ] [MainThread]: Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=2
+[0m16:08:40.749484 [debug] [MainThread]: Command `dbt run` succeeded at 16:08:40.749484 after 1.26 seconds
+[0m16:08:40.749484 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001522DA59C90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001522DD39290>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001522DD391D0>]}
+[0m16:08:40.749484 [debug] [MainThread]: Flushing usage events
+[0m16:08:41.465936 [debug] [MainThread]: An error was encountered while trying to flush usage events

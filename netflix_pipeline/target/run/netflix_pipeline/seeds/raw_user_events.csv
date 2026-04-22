@@ -1,0 +1,13 @@
+
+    
+    
+    
+    create table "netflix"."main"."raw_user_events" ("user_id" text,"content_id" text,"watch_time" integer,"event_date" date)
+  ;
+    -- dbt seed --
+    
+          COPY "netflix"."main"."raw_user_events" FROM 'C:\Users\badr2002\Desktop\netflix-dataops-lab\netflix_pipeline\seeds\raw_user_events.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        
+
+;
+  
